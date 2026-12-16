@@ -1,0 +1,28 @@
+# @package _group_
+spliceout:
+    max_width: 100
+    p: 0.2
+    sample_rate: 16000
+background_noise:
+    p: 0.2
+    max_snr_in_db: 15
+    path: ${paths.augmentations.noises}
+rir:
+    p: 0.2
+    path: ${paths.augmentations.rirs}
+pitch_shift:
+    p: 0.2
+    sample_rate: 16000
+speed:
+    p: 0.2
+time_mask:
+    p: 0.2
+    min_band_part: 0.1
+    max_band_part: 0.3
+filters:
+    p: 0.2
+gain:
+    p: 0.2
+rawboost:
+    p: 0.2
+    algo: 5

@@ -1,0 +1,5 @@
+# @package _group_
+defaults:
+  - /augmentations/experiments/rawboost_only@_here_
+  - _self_
+safe_audio_shapes: true

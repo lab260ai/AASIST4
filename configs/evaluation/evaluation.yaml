@@ -1,0 +1,7 @@
+defaults:
+    - data: data
+split_batch: False
+project_name: AASIST3 Evaluation
+run_name: run1
+batch_size: 48
+num_workers: 20

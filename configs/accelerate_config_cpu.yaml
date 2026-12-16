@@ -1,0 +1,33 @@
+compute_environment: LOCAL_MACHINE
+debug: false
+distributed_type: FSDP
+downcast_bf16: "no"
+enable_cpu_affinity: false
+machine_rank: 0
+main_training_function: main
+mixed_precision: "no"
+num_machines: 1
+num_processes: 1  # Для проверки загрузки 1 процесс оптимально
+rdzv_backend: static
+same_network: true
+tpu_env: []
+tpu_use_cluster: false
+tpu_use_sudo: false
+use_cpu: true
+main_process_port: 29502
+
+fsdp_config:
+  mixed_precision: "no"
+  compute_dtype: float32
+  param_dtype: float32
+  reduce_dtype: float32
+  state_dict_type: FULL_STATE_DICT
+  sharding_strategy: FULL_SHARD
+  offload_params: false
+  offload_optimizer: false
+  backward_prefetch: BACKWARD_PRE
+  sync_module_states: true
+  use_orig_params: true
+  # Критично для загрузки на CPU:
+  fsdp_cpu_ram_efficient_loading: true
+  limit_all_gathers: true

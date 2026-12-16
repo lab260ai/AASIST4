@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+    - _self_
+    - paths: def_paths
+    - model: w2v2_base_weighted_mlp_mhsa_aasist.yaml
+    - loss: crossentropy
+    - data: data
+    - train: train
+    - val: validation
+    - augmentations: augmentations
+    - evaluation: evaluation
+#    - evaluation: eval
+
+test_single_batch: False
+single_batch_steps: 1000
+model_path: False
+checkpoint_dir: ./checkpoints
+
+hydra:
+  run:
+    dir: outputs/${oc.env:WANDB_RUN_NAME,run_${now:%Y-%m-%d_%H-%M-%S}}/run_${now:%Y-%m-%d_%H-%M-%S}}
+save_path: checkpoints
+continue_from_checkpoint:

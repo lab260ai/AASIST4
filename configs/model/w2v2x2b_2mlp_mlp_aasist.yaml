@@ -1,0 +1,34 @@
+# XLS-R 2B with the same MLP/AASIST head and audio protocol as XLS-R 1B.
+_target_: "models.registry.ModelRegistry.create_model"
+config:
+  feature_augmentation: null
+  ssl_encoder:
+    name: "w2v2"
+    params:
+      model_name_or_path: "facebook/wav2vec2-xls-r-2b"
+      ssl_out_dim: 1920
+      freeze_ssl_n_layers: 0
+      output_hidden_states: false
+      normalize_waveform: false
+      gradient_checkpointing: true
+  bridge:
+    name: "mlp"
+    params:
+      input_dim: 1920
+      hidden_dim: 128
+      output_dim: 128
+      dropout: 0.1
+      activation:
+        _target_: torch.nn.SELU
+      n_layers: 1
+  aasist:
+    name: "kanaasist"
+    params:
+      d_args:
+        nb_samp: 64400
+        filts: [128, [1, 32], [32, 32], [32, 64], [64, 64]]
+        gat_dims: [64, 32]
+        pool_ratios: [0.5, 0.5, 0.5, 0.5]
+        temperatures: [2.0, 2.0, 100.0, 100.0]
+      size: 200
+      layer_type: "Linear"

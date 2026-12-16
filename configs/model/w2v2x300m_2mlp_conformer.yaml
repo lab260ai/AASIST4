@@ -1,0 +1,41 @@
+# Configuration for XLSR 300M SSL model with Conformer model
+
+_target_: "models.registry.ModelRegistry.create_model"
+config:
+  ssl_encoder:
+    name: "w2v2"
+    params:
+      model_name_or_path: "facebook/wav2vec2-xls-r-300m"
+      ssl_out_dim: 1024
+      # use_ssl_n_layers: 24
+      freeze_ssl_n_layers: 0
+      output_hidden_states: false
+      normalize_waveform: false
+
+  bridge:
+    name: "mlp"
+    params:
+      input_dim: 1024
+      hidden_dim: 128
+      output_dim: 128
+      dropout: 0.1
+      activation:
+        _target_: torch.nn.SELU
+      n_layers: 1
+
+  aasist:
+    name: "conformer"
+    params:
+      input_dim: 128
+      encoder_dim: 128
+      num_layers: 6
+      num_attention_heads: 4
+      feed_forward_expansion_factor: 4
+      conv_expansion_factor: 2
+      input_dropout_p: 0.1
+      feed_forward_dropout_p: 0.1
+      attention_dropout_p: 0.1
+      conv_dropout_p: 0.1
+      conv_kernel_size: 31
+      half_step_residual: true
+

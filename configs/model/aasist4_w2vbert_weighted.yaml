@@ -1,0 +1,4 @@
+# @package model
+defaults:
+  - /model/w2v_bert2_weighted_2mlp_mlp_plus_aasist@_here_
+  - _self_

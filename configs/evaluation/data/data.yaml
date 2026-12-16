@@ -1,0 +1,96 @@
+datasets:
+    hds:
+        annot_path: ${paths.metadata_root_test}/hds.csv
+    add2022_test:
+        annot_path: ${paths.metadata_root_test}/ADD2022_track1.csv
+    add2022_track3_r1:
+        annot_path: ${paths.metadata_root_test}/ADD2022_track3_r1.csv
+    add2022_track3_r2:
+        annot_path: ${paths.metadata_root_test}/ADD2022_track3_r2.csv
+    add23_track12_r1:
+        annot_path: ${paths.metadata_root_test}/ADD23_track12_r1.csv
+    add23_track12_r2:
+        annot_path: ${paths.metadata_root_test}/ADD23_track12_r2.csv
+    librivoc_test:
+        annot_path: ${paths.metadata_root_test}/LibriVoc.csv
+    asvspoof5_test:
+        annot_path: ${paths.metadata_root_test}/ASVspoof5.csv
+    asvspoof2019_test:
+        annot_path: ${paths.metadata_root_test}/ASVspoof2019.csv
+    cdadd_test:
+        annot_path: ${paths.metadata_root_test}/CDADD.csv
+    dfaad_test:
+        annot_path: ${paths.metadata_root_test}/DFAAD.csv
+    elevenlabs_ours_test:
+        annot_path: ${paths.metadata_root_test}/elevenlabs_ours.csv
+    emofake_test:
+        annot_path: ${paths.metadata_root_test}/emofake.csv
+    itw:
+        annot_path: ${paths.metadata_root_test}/itw.csv
+    openstt_plus_plus:
+        annot_path: ${paths.metadata_root_test}/openstt_plus_plus.csv
+    sonar:
+        annot_path: ${paths.metadata_root_test}/sonar.csv
+    syntetic_dysathria:
+        annot_path: ${paths.metadata_root_test}/syntetic_dysathria.csv
+    wukong:
+        annot_path: ${paths.metadata_root_test}/wukong.csv
+
+    asvspoof5_dev:
+        annot_path: ${paths.metadata_root_dev}/asvspoof5_dev.csv
+
+    asvspoof2021_df:
+        annot_path: ${paths.metadata_root_dev}/asvspoof2021DF.csv
+
+    asvspoof2021_la:
+        annot_path: ${paths.metadata_root_dev}/asvspoof2021LA.csv
+
+    asvspoof2019_dev:
+        annot_path: ${paths.metadata_root_dev}/asvspoof2019_dev.csv
+
+    add2022_dev:
+        annot_path: ${paths.metadata_root_dev}/add2022_dev.csv
+
+    add2023_12_dev:
+        annot_path: ${paths.metadata_root_dev}/add23_track12_dev.csv
+
+    emofake_dev:
+        annot_path: ${paths.metadata_root_dev}/emofake_dev.csv
+    librivoc_dev:
+        annot_path: ${paths.metadata_root_dev}/LibriVoc.csv
+
+sr: 16000
+window_slicing: False
+window_size: 64600
+hop_length: 32000
+use_tta: False
+tta_steps: 20
+tta:
+    codec_prob: 0.4
+    aug_cfg:
+        spliceout:
+            max_width: 200
+            p: 0.2
+        background_noise:
+            p: 0.2
+            max_snr_in_db: 15
+            path: ${paths.datasets_root}/noises/musan
+        rir:
+            p: 0.2
+            path: ${paths.datasets_root}/RIRS_NOISES/simulated_rirs
+        pitch_shift:
+            p: 0.2
+            sample_rate: 16000
+        speed:
+            p: 0.2
+        time_mask:
+            p: 0.2
+            min_band_part: 0.1
+            max_band_part: 0.3
+        gain:
+            p: 0.2
+        codecs:
+            p: 0.5
+        rawboost:
+            p: 0.2
+            algo: 5

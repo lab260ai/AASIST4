@@ -1,0 +1,19 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Model weights and data
+Nes2Net/weights/
+Res2TCNGuard/best_1.495.pth
+ResCapsGuard/new_capsules_changed_sinc_layer.pth
+shared_fairseq/
+SLSforASVspoof-2021-DF/weights/
+SSL_Anti-spoofing/weights/
+tcm_add/weights/
+tcm_add/model/
+weights/
+process_datasets.py
+deepfake_detection_results/
