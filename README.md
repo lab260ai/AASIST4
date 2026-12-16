@@ -212,12 +212,12 @@ five additional benchmarks.</sub>
 | Path | What it holds |
 |:---|:---|
 | [`release/aasist4/`](release/aasist4) | Self-contained inference package of the released model: `model.py`, CLI, ONNX export, throughput benchmark, 32-window scoring |
-| [`configs/`](configs) | Hydra configs: data, training, validation, evaluation, augmentations and 40+ model definitions |
+| [`configs/`](configs) | Hydra configs: data, training, validation, evaluation, augmentations and 40+ model definitions; [which config is which](configs/README.md) |
 | [`models/`](models) | SSL encoders (W2V-BERT 2.0, XLS-R 300M–2B, WavLM, Whisper, OmniASR, USM, Qwen-Omni, X-Codec2, ReDimNet, ResNet), MLP/KAN bridges, AASIST, Conformer, ECAPA and Mamba back-ends |
 | [`data/`](data) | Dataset registry (60+ corpora), CSV/Arrow loaders, codec simulation, RawBoost and waveform/spectrogram augmentation |
 | [`train/`](train) | Accelerate + FSDP trainer with gradient checkpointing, `torch.compile`, resumable checkpoints and early stopping |
 | [`evaluation/`](evaluation) | Per-dataset evaluation, multi-window evaluation, precision-aware and single-class scoring, external-model evaluation |
-| [`scripts/`](scripts) | Experiment runners: architecture, augmentation, SSL adaptation, XLS-R back-ends, seed repeats, multi-window evaluation |
+| [`scripts/`](scripts) | Experiment runners: cross-architecture transfer, augmentation, encoder scale, multi-window evaluation, plus SSL adaptation, XLS-R back-ends and seed repeats |
 | [`deepfake_models_for_comparison/`](deepfake_models_for_comparison) | Wrappers and code of released baselines (AASIST3, Nes2Net, Res2TCNGuard, ResCapsGuard, XLSR-SLS, W2V2-AASIST, XLSR-TCM, AI4TRUST) |
 | [`utils/`](utils) | Metrics (EER, minDCF, Cllr), checkpoint and FSDP precision helpers |
 | [`tests/`](tests) | Unit tests and FSDP smoke tests |
@@ -286,14 +286,24 @@ with the [`speech_spoof_bench`](https://github.com/lab260ai/speech_spoof_bench) 
 
 ## 🔬 Reproducing the studies
 
-| Study in the report | Runner | Notes and results |
-|:---|:---|:---|
-| Encoders and back-ends | [`scripts/run_architecture_experiments.py`](scripts/run_architecture_experiments.py), [`scripts/run_xlsr_backend_experiments.py`](scripts/run_xlsr_backend_experiments.py) | [`tts-architecture-experiments/`](tts-architecture-experiments), [`scripts/ARCHITECTURE_EXPERIMENTS.md`](scripts/ARCHITECTURE_EXPERIMENTS.md) |
-| Augmentation ablation | [`scripts/run_augmentation_experiments.py`](scripts/run_augmentation_experiments.py), [`scripts/run_augmentation_combinations.py`](scripts/run_augmentation_combinations.py) | [`augmentation-experiments/`](augmentation-experiments) |
-| SSL adaptation (frozen, partial, full) | [`scripts/run_ssl_adaptation.py`](scripts/run_ssl_adaptation.py) | [`finetuning-experiments/`](finetuning-experiments) |
-| Encoder scale (XLS-R 300M → 2B) | [`scripts/run_xlsr1b_training.py`](scripts/run_xlsr1b_training.py), [`scripts/start_xlsr2b_training.sh`](scripts/start_xlsr2b_training.sh) | [`model-experiments/`](model-experiments) |
-| Seed repeats (AASIST vs AASIST4) | [`scripts/run_aasist_seed_repeats.py`](scripts/run_aasist_seed_repeats.py) | |
-| Multi-window scoring | [`scripts/run_multisegment_evaluation.py`](scripts/run_multisegment_evaluation.py) | [`multi-segment-evaluation/`](multi-segment-evaluation) |
+| Study in the report | Model config | Runner | Notes and results |
+|:---|:---|:---|:---|
+| Learning rate | `w2v2x300_2mlp_kan_aasist` | `train/train.sh` with `train.lr=<lr>` | |
+| Classifier type | `w2v2x300m_2mlp_mlp_aasist`, `w2v2x300_2mlp_kan_aasist`, `w2v2x300_2mlp_mlp_plus_aasist`, `w2v2x300m_2mlp_conformer`, `w2v2x300m_2mlp_ecapa` | `train/train.sh` | |
+| Encoder blocks, graph width and depth | `w2v2_base_weighted_2mlp_mlp_aasist`, `w2v2_base_weighted_mlp_mhsa_aasist`, `w2v2_base_weighted_mlp_trainable_fusion` | `train/train.sh` | see the note in [`configs/README.md`](configs/README.md) |
+| Layer aggregation | `w2v2x300m_2mlp_mlp_aasist`, `w2v2_base_weighted_2mlp_mlp_aasist`, `w2v2_base_gated_mlp_aasist`, `w2v_bert2_2mlp_mlp_plus_aasist`, `w2v_bert2_weighted_2mlp_mlp_plus_aasist` | `train/train.sh` | |
+| Front-end family | `baseline_v3`, `w2v2_omni_300m`, `w2v_bert2_*`, `usm_2mlp_mlp_plus_aasist`, `qwen3_omni_2mlp_mlp_plus_aasist`, `redimnet_b6_*`, `resnet100_*` | `train/train.sh` | |
+| Front-end scale | `w2v2x1b_2mlp_mlp_aasist`, `w2v2x2b_2mlp_mlp_aasist`, `w2v2_omni_1b_weighted`, `w2v2_omni_3b_weighted` | [`scripts/run_xlsr1b_training.py`](scripts/run_xlsr1b_training.py), [`scripts/start_xlsr2b_training.sh`](scripts/start_xlsr2b_training.sh) | [`model-experiments/`](model-experiments) |
+| Amount of training data | `w2v2x300m_2mlp_mlp_aasist` + `train_data_percent` | `train/train.sh` | |
+| Cross-architecture transfer (36 runs) | `w2v2x300m_2mlp_mlp_aasist` | [`scripts/run_architecture_experiments.py`](scripts/run_architecture_experiments.py), [`scripts/run_architecture_evaluation.py`](scripts/run_architecture_evaluation.py) | [`tts-architecture-experiments/`](tts-architecture-experiments), [`scripts/ARCHITECTURE_EXPERIMENTS.md`](scripts/ARCHITECTURE_EXPERIMENTS.md) |
+| Augmentations | `w2v2x300m_2mlp_mlp_aasist` + [`configs/augmentations/experiments/`](configs/augmentations/experiments) | [`scripts/run_augmentation_experiments.py`](scripts/run_augmentation_experiments.py), [`scripts/run_augmentation_combinations.py`](scripts/run_augmentation_combinations.py) | [`augmentation-experiments/`](augmentation-experiments) |
+| Multi-segment averaging | `aasist4_w2vbert_weighted`, `w2v2_omni_1b_weighted`, `w2v2_omni_3b_weighted` | [`scripts/run_multisegment_evaluation.py`](scripts/run_multisegment_evaluation.py) | [`multi-segment-evaluation/`](multi-segment-evaluation) |
+
+The full config-by-config mapping, how to read the config names and which configs the report did not use are in
+**[`configs/README.md`](configs/README.md)**. Not in the report: SSL adaptation with LoRA
+([`scripts/run_ssl_adaptation.py`](scripts/run_ssl_adaptation.py), [`finetuning-experiments/`](finetuning-experiments)),
+XLS-R with Nes2Net and Mamba back-ends ([`scripts/run_xlsr_backend_experiments.py`](scripts/run_xlsr_backend_experiments.py))
+and seed repeats ([`scripts/run_aasist_seed_repeats.py`](scripts/run_aasist_seed_repeats.py)).
 
 Each runner has a `scripts/start_*.sh` launcher. Some notes in the `*-experiments/` folders are in Russian.
 
