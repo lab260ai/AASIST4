@@ -1,0 +1,6 @@
+# @package _group_
+# Validation configuration
+
+batch_size: ${oc.env:VAL_BATCH_SIZE}
+num_workers: ${oc.env:VAL_NUM_WORKERS}
+training_steps_to_eval: ${oc.env:TRAIN_STEPS_TO_EVAL}

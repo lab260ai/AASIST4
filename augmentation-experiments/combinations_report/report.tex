@@ -1,0 +1,64 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,BoldFont=DejaVuSans-Bold.ttf]{DejaVuSans.ttf}
+\usepackage{polyglossia}\setdefaultlanguage{russian}
+\usepackage{graphicx,booktabs,longtable,pdflscape,array}
+\usepackage[unicode,colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\emergencystretch}{3em}
+\title{Аугментации XLS-R 300M: результаты 12 профилей}
+\date{3 ноября 2026}
+\begin{document}\maketitle
+Все семь новых запусков завершились 2 ноября 2026 в 07:58 UTC по early stop. Общее время — 118 ч 06 мин. Лучший новый профиль: Всё без codec, pooled validation EER 2.0929\%. Он ниже контроля без аугментаций на 0.4889 п. п., но выше прежнего codec-only (1.8904\%) на 0.2025 п. п. Ни одна новая комбинация не превзошла codec-only по pooled validation EER.
+\section{Новые комбинации}
+\small\begin{longtable}{rlrrrrl}\toprule № & Профиль & EER, \% & Best step & Stop step & Val checks & Время\\\midrule
+6 & Codec + waveform & 3.2529 & 75000 & 125000 & 5 & 11 ч 48 мин\\
+7 & Codec + RawBoost & 2.4174 & 150000 & 200000 & 8 & 17 ч 51 мин\\
+8 & Codec + SpecAugment & 2.1550 & 100000 & 150000 & 6 & 13 ч 23 мин\\
+9 & Всё без codec & 2.0929 & 200000 & 250000 & 10 & 22 ч 55 мин\\
+10 & Всё без RawBoost & 2.4961 & 175000 & 225000 & 9 & 21 ч 35 мин\\
+11 & Всё без SpecAugment & 2.1055 & 150000 & 200000 & 8 & 19 ч 18 мин\\
+12 & Всё без waveform & 2.6391 & 75000 & 125000 & 5 & 11 ч 16 мин\\
+\bottomrule\end{longtable}\normalsize
+\section{Сравнение с предыдущей серией}
+\begin{center}\includegraphics[width=\textwidth]{figures/validation_comparison.pdf}\end{center}
+Codec + SpecAugment улучшает ASVspoof5 dev относительно codec-only (0.4371 против 0.5171\%) и ASVspoof2021 LA (3.5986 против 4.2931\%), но ухудшает DF (3.3382 против 2.1753\%). Это объясняет, почему локальные улучшения не дают лучшего pooled EER. Разница между двумя лучшими новыми профилями (всё без codec и всё без SpecAugment) всего 0.0126 п. п.; одного запуска недостаточно для вывода об устойчивом преимуществе. Полного профиля C+W+R+S в этой серии нет, поэтому leave-one-out варианты не сравниваются с полной комбинацией.
+XLS-R 300M с прежним MLP/AASIST head, исходные 52 train / 9 validation sources, batch 32 на GPU × 6 GPU, BF16 FSDP, accumulation 1, lr=1e-5. Максимум 10 эпох; validation каждые 25000 batches; patience 50000 без улучшения. Выбирается один checkpoint по EER объединённых validation-предсказаний, а не среднему девяти EER. Codec p=0.6 на augmented-ветке, вероятность original audio 0.7; waveform и RawBoost p=0.2, RawBoost algorithm 5. SpecAugment — training-only time/channel masking SSL features, p=0.2, max fraction 0.1.
+\section{Кривые новых запусков}
+\includegraphics[width=\textwidth]{figures/validation_curves.pdf}
+\includegraphics[width=\textwidth]{figures/training_loss.pdf}
+\clearpage\begin{landscape}\section{Validation EER по наборам}
+Выбран один checkpoint по pooled validation EER для каждой строки. Столбцы: CD-ADD, ASV5, ASV21 DF, ASV21 LA, ASV19, ADD22, ADD23, EmoFake, LibriVoc.
+\small\begin{longtable}{rlrrrrrrrrr}\toprule № & Профиль & CD-ADD & ASV5 & DF & LA & ASV19 & ADD22 & ADD23 & Emo & Libri\\\midrule
+1 & Без аугментаций & 0.0392 & 1.0245 & 3.1793 & 4.3614 & 0.0443 & 0.2607 & 0.2607 & 0.0000 & 0.0379\\
+2 & Codec & 0.0293 & 0.5171 & 2.1753 & 4.2931 & 0.1570 & 0.2237 & 0.2160 & 0.0000 & 0.1610\\
+3 & Waveform & 0.0066 & 1.2956 & 2.9405 & 6.4004 & 0.7008 & 0.1789 & 0.3035 & 0.0321 & 0.1136\\
+4 & RawBoost & 0.0066 & 0.8997 & 2.7015 & 4.5091 & 0.4311 & 0.6071 & 0.6480 & 0.0000 & 0.0473\\
+5 & SpecAugment & 0.0293 & 0.5235 & 3.0412 & 5.1923 & 0.0774 & 0.3035 & 0.3035 & 0.0000 & 0.0095\\
+6 & Codec + waveform & 0.0619 & 0.9095 & 4.2446 & 7.2197 & 2.0010 & 0.2607 & 0.2530 & 0.0321 & 0.0821\\
+7 & Codec + RawBoost & 0.0033 & 1.0147 & 2.9093 & 5.9180 & 0.4003 & 0.0875 & 0.0952 & 0.0000 & 0.1515\\
+8 & Codec + SpecAugment & 0.0359 & 0.4371 & 3.3382 & 3.5986 & 0.2742 & 0.3463 & 0.3367 & 0.0554 & 0.1420\\
+9 & Всё без codec & 0.0000 & 0.9095 & 2.1622 & 5.0185 & 0.2674 & 0.0837 & 0.0875 & 0.0000 & 0.0063\\
+10 & Всё без RawBoost & 0.0000 & 1.1360 & 2.2063 & 6.8339 & 0.5881 & 0.3892 & 0.3892 & 0.0000 & 0.1136\\
+11 & Всё без SpecAugment & 0.0066 & 1.1360 & 2.6352 & 3.8814 & 0.3050 & 0.1304 & 0.1304 & 0.0000 & 0.0000\\
+12 & Всё без waveform & 0.0652 & 0.5776 & 3.7759 & 5.2457 & 0.8247 & 0.1732 & 0.1732 & 0.0321 & 0.2241\\
+\bottomrule\end{longtable}\normalsize
+\includegraphics[width=.96\linewidth,height=.65\textheight,keepaspectratio]{figures/validation_per_dataset.pdf}
+\end{landscape}
+\section{Надёжность и ограничения}
+Новые профили используют opt-in safe\_audio\_shapes: исправлены размерность mono перед Compose и целочисленная частота при speed perturbation. В старых waveform/RawBoost запусках были NoneType-пропуски; поэтому сравнение серий не является контролируемым изменением только набора аугментаций. В новых запусках сохраняются другие сообщения о пропуске: короткие/пустые аудио, ошибки преобразований и нечитаемые файлы. Число сообщений не равно числу уникальных потерянных аудио: dataset пробует следующий пример взамен ошибочного. Для аудита нужен отдельный разбор исходных файлов и повторные запуски. По одному запуску на профиль; статистическая значимость различий не установлена. В контроле 01 validation проводилась каждые 1000 шагов и в конце эпохи, в остальных — каждые 25000.
+Для контроля 01 монитор записал запрос остановки на шаге 216052; в TensorBoard сохранилось 216119 train/loss events. В CSV эти величины разделены как reported\_stop\_step и logged\_batches; это задержка наблюдения/остановки, а не дополнительная валидация. Для новых семи запусков счётчики и early-stop шаги совпадают.
+\small\begin{longtable}{rrrrr}\toprule № & Пропуски (сообщения) & На 1000 train-примеров & NoneType & NaN/Inf\\\midrule
+6 & 3544 & 0.1477 & 0 & 0\\
+7 & 4685 & 0.1220 & 0 & 0\\
+8 & 301 & 0.0105 & 0 & 0\\
+9 & 1116 & 0.0232 & 0 & 0\\
+10 & 6477 & 0.1499 & 0 & 0\\
+11 & 5794 & 0.1509 & 0 & 0\\
+12 & 3029 & 0.1262 & 0 & 0\\
+\bottomrule\end{longtable}\normalsize
+\includegraphics[width=\textwidth]{figures/duration_and_errors.pdf}
+\section{Тестовая оценка и воспроизводимость}
+Тестовая оценка новых комбинаций 06–12 ещё не проводилась. Все EER этого отчёта — validation. Для старых профилей 01–05 отдельные тестовые результаты сохранены в augmentation-experiments/test\_evaluation/results.md. Отчёт от 10 октября остаётся историческим и эти новые комбинации не включает.
+Численные таблицы, исходные истории валидации, train loss с усреднением по 1000 batches, проверки и fingerprints метаданных приложены в каталоге data. Соответствие лучшего EER проверено по TensorBoard для всех 12 моделей; все 7 новых запусков остановились на best step + 50000 и сохранили по одному checkpoint. Приватные env-файлы и веса не включены в отчёт.
+\end{document}

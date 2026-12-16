@@ -1,0 +1,19 @@
+# @package _group_
+# Training configuration
+lr: 1e-5
+weight_decay: 0.0001
+max_epochs: ${oc.env:MAX_EPOCHS}
+grad_accum_steps: ${oc.env:GRADIENT_ACCUMULATION_STEPS}
+betas: [0.9, 0.999]
+eps: 1e-8
+gradient_checkpointing: True
+compile_model: True
+# Opt in per corrected run; null reproduces historical FSDP numerics.
+fsdp_buffer_dtype: null
+# Explicit run seed; null preserves the behavior of existing experiments.
+seed: null
+
+# Retain only the lowest overall validation EER checkpoint per run.
+keep_best_only: true
+# Disabled by default; experiment runners may set a step-based patience.
+early_stopping_patience_steps: ${oc.env:EARLY_STOPPING_PATIENCE_STEPS,null}

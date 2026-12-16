@@ -1,0 +1,19 @@
+# Test Configuration
+# Set to true/false to enable/disable test categories
+
+models:
+  registry: true
+  ssl_encoders: true
+  bridge: true
+  kan_aasist: true
+  wrappers: true
+
+data:
+  augmentations: true
+  datasets: true
+  codec_utils: true
+
+options:
+  verbosity: 2
+  failfast: false
+  buffer: true
