@@ -188,4 +188,3 @@ MIT (see the `license` field in the model repo header).
 
 TG channel: https://t.me/korallll_ai
 email: k.n.borodin@mtuci.ru
-website: https://lab260.ru/
