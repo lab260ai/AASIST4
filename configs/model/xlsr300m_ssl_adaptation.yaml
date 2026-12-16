@@ -1,0 +1,12 @@
+# @package model
+defaults:
+  - /model/w2v2x300m_2mlp_mlp_aasist@_here_
+  - _self_
+config:
+  ssl_training:
+    mode: lora
+    train_head: true
+    lora:
+      rank: 16
+      alpha: 32
+      dropout: 0.05

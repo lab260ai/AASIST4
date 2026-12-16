@@ -1,0 +1,206 @@
+# @package _group_
+# Base paths configuration for datasets and metadata
+
+# Base path for datasets - this is the main directory containing all datasets
+datasets_root: ${oc.env:DATASETS_ROOT,/path/to/datasets}
+
+# Base path for metadata files
+metadata_root: ${oc.env:METADATA_ROOT,${hydra:runtime.cwd}/metadatas}
+
+metadata_root_test: ${oc.env:METADATA_ROOT_TEST,${hydra:runtime.cwd}/metadatas_test}
+metadata_root_dev: ${oc.env:METADATA_ROOT_DEV,${hydra:runtime.cwd}/metadatas_dev}
+# Base path for model checkpoints
+checkpoints_root: ${oc.env:CHECKPOINTS_ROOT,${hydra:runtime.cwd}/weights}
+
+# Base path for logs
+logs_root: ${oc.env:LOGS_ROOT,${hydra:runtime.cwd}/logs}
+
+augmentations:
+  rirs: ${paths.datasets_root}/RIRS_NOISES/simulated_rirs
+  noises: ${paths.datasets_root}/noises/musan
+
+# Dataset-specific paths
+datasets:
+  # ASVspoof datasets
+  asvspoof:
+    base: ${paths.datasets_root}
+    asvspoof2019:
+      la:
+        train:
+          root: ${paths.datasets_root}/asvspoof2019/LA/ASVspoof2019_LA_train/flac
+          meta: ${paths.datasets_root}/asvspoof2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.train.trn.txt
+        dev:
+          root: ${paths.datasets_root}/asvspoof2019/LA/ASVspoof2019_LA_dev/flac
+          meta: ${paths.datasets_root}/asvspoof2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt
+    asvspoof2021:
+      la:
+        root: ${paths.datasets_root}/ASVspoof2021_LA_eval/flac
+        meta: ${paths.datasets_root}/ASVspoof2021_LA_eval/trial_metadata.txt
+      df:
+        root: ${paths.datasets_root}/asvspoof2021_DF/ASVspoof2021_DF_eval/flac
+        meta: ${paths.datasets_root}/asvspoof2021_DF/trial_metadata.txt
+    asvspoof5:
+      train:
+        root: ${paths.datasets_root}/asvspoof5/flac_T
+        meta: ${paths.datasets_root}/asvspoof5/ASVspoof5.train.metadata.txt
+      dev:
+        root: ${paths.datasets_root}/asvspoof5/flac_D
+        meta: ${paths.datasets_root}/asvspoof5/ASVspoof5.dev.metadata.txt
+      eval:
+        root: ${paths.datasets_root}/asvspoof5/flac_E_eval
+        meta: ${paths.datasets_root}/asvspoof5/ASVspoof5.eval.tracK_1.tsv
+
+  # ADD datasets
+  add:
+    base: ${paths.datasets_root}/add
+    add2022:
+      train:
+        root: ${paths.datasets_root}/add2022/ADD_train_dev/train
+        meta: ${paths.datasets_root}/add2022/ADD_train_dev/label/train_label.txt
+      dev:
+        root: ${paths.datasets_root}/add2022/ADD_train_dev/dev
+        meta: ${paths.datasets_root}/add2022/ADD_train_dev/label/dev_label.txt
+    add2023:
+      track12:
+        train:
+          root: ${paths.datasets_root}/add23_track12_train_dev/Track1.2/train/wav
+          meta: ${paths.datasets_root}/add23_track12_train_dev/Track1.2/train/label.txt
+        dev:
+          root: ${paths.datasets_root}/add23_track12_train_dev/Track1.2/dev/wav
+          meta: ${paths.datasets_root}/add23_track12_train_dev/Track1.2/dev/label.txt
+    adoption:
+      track1:
+        root: ${paths.datasets_root}/add22_adoption/track1adp_out
+        meta: ${paths.datasets_root}/add22_adoption/track1adp_out/label.txt
+      track3:
+        root: ${paths.datasets_root}/add22_adoption/track3adp_out
+        meta: ${paths.datasets_root}/add22_adoption/track3adp_out/label.txt
+
+  # FOR datasets
+  for:
+    train:
+      root: ${paths.datasets_root}/for-original
+
+  # Speech datasets
+  speech:
+    base: ${paths.datasets_root}
+    wavfake:
+      root: ${paths.datasets_root}/wavfake/generated_audio
+    latina_voice:
+      root: ${paths.datasets_root}/LatinaVoice
+    mlaad:
+      root: ${paths.datasets_root}/MLAAD
+    pyara:
+      root: ${paths.datasets_root}/final_dataset
+    m_ailabs:
+      root: ${paths.datasets_root}/M_AILABS
+    timit:
+      root: ${paths.datasets_root}/timit_tts/timit_tts/TIMIT-TTS
+    cfad:
+      train:
+        root: ${paths.datasets_root}/CFAD/CFAD
+    codecfake:
+      train:
+        root: ${paths.datasets_root}/codecfake
+    dfaad:
+      root: ${paths.datasets_root}/dfadd
+    librivoc:
+      train:
+        root: ${paths.datasets_root}/librivoc/LibriSeVoc
+        meta: ${paths.datasets_root}/librivoc/train.txt
+      dev:
+        root: ${paths.datasets_root}/librivoc/LibriSeVoc
+        meta: ${paths.datasets_root}/librivoc/dev.txt
+    deepvoice:
+      root: ${paths.datasets_root}/deep-voice/KAGGLE/AUDIO
+    cdadd:
+      train:
+        root: ${paths.datasets_root}/cd-add/dataset_LibriTTS/train-clean-100
+      dev:
+        root: ${paths.datasets_root}/cd-add/dataset_LibriTTS/dev-clean
+
+  arabicvoice:
+    root: ${paths.datasets_root}/arabic_df
+  odss:
+    root: ${paths.datasets_root}/odss
+  cvoicefake:
+    root: ${paths.datasets_root}/cvoicefake/CVoiceFake_small
+  nda:
+    root: ${paths.datasets_root}/dataset_spoof_nda
+  fmcc:
+    root: ${paths.datasets_root}/FMFCC
+    meta: ${paths.datasets_root}/FMFCC/FMFCC-AdatasetLabel.txt
+  emofake:
+    train:
+      root: ${paths.datasets_root}/emofake/train/wav
+      meta: ${paths.datasets_root}/emofake/train/label.txt
+    dev:
+      root: ${paths.datasets_root}/emofake/dev/wav
+      meta: ${paths.datasets_root}/emofake/dev/label.txt
+    test:
+      root: ${paths.datasets_root}/emofake/test/wav
+      meta: ${paths.datasets_root}/emofake/test/label.txt
+  deepfake_eval_2024:
+    root: ${paths.datasets_root}/Deepfake_eval_2024/audio-data
+    meta: ${paths.datasets_root}/Deepfake_eval_2024/audio-metadata-publish.csv
+  emospoof:
+    root: ${paths.datasets_root}/emospoof
+  tonespeak:
+    train:
+      root: ${paths.datasets_root}/ToneSpeak/train
+    dev:
+      root: ${paths.datasets_root}/ToneSpeak/dev
+  decro:
+    root: ${paths.datasets_root}/DECRO
+  ddsd:
+    root: ${paths.datasets_root}/ddsd
+  bluebomber:
+    root: ${paths.datasets_root}/elevenlabs/Bluebomber182_Elevelavs_voices
+  sh1man_elevenlabs_train:
+    root: ${paths.datasets_root}/elevenlabs/Sh1man_elevenlabs/den4ikai/audio
+  wpythonw_elevenlabs-0_9_train1:
+    root: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs-0.9test/data/train
+    meta: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs-0.9test/data/train.csv
+  wpythonw_elevenlabs-0_9_train2:
+    root: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs-0.9test/data/test
+    meta: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs-0.9test/data/test.csv
+  wpythonw_elevenlabs_cut_audios_train:
+    root: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs_cut_audios/data/train
+    meta: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs_cut_audios/data/train.csv
+  wpythonw_elevenlabs_multilinugal_v2_technoical_speech_train:
+    root: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs_multilinugal_v2_technoical_speech/data/test
+    meta: ${paths.datasets_root}/elevenlabs/WpythonW_elevenlabs_multilinugal_v2_technoical_speech/data/test.csv
+  sidneygercom_elevenlabsgrave002_train:
+    root: ${paths.datasets_root}/elevenlabs/sidneygercom_elevenlabsgrave002/elevenlabsgrave002/fake
+  skypro1111_elevenlabs_dataset_train:
+    root: ${paths.datasets_root}/elevenlabs/skypro1111_elevenlabs_dataset/wavs
+  velocity_engg_eleven_train:
+    root: ${paths.datasets_root}/elevenlabs
+  j-spaw_train:
+    root: ${paths.datasets_root}/j_spaw
+  speech2latex_train:
+    root: ${paths.datasets_root}/Speech2Latex
+  voxceleb2_train:
+    root: ${paths.datasets_root}/voxceleb2
+  voxcelebspoof_train:
+    root: ${paths.datasets_root}/VoxCelebSpoof
+  wavfake_train:
+    root: ${paths.datasets_root}/wavfake/generated_audio
+  xmad_train:
+    root: ${paths.datasets_root}/xmad
+  diffssd_train:
+    root: ${paths.datasets_root}/diffssd
+  spmis_train:
+    root: ${paths.datasets_root}/spmis
+  masri_synthetic_train:
+    root: ${paths.datasets_root}/masri_synthetic/audio
+  samromur_synthetic_train:
+    root: ${paths.datasets_root}/samromur_synthetic
+  gemini-flash-2-0-speech_train:
+    root: ${paths.datasets_root}/gemini-flash-2.0-speech
+  speechfake_train:
+    root: ${paths.datasets_root}/speechfake
+  spoofceleb_train:
+    root: ${paths.datasets_root}/spoofceleb
+  shiftyspeech_train:
+    root: ${paths.datasets_root}/shiftyspeech

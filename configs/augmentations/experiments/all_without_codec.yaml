@@ -1,0 +1,8 @@
+# @package _group_
+defaults:
+  - /augmentations/experiments/waveform_only@_here_
+  - _self_
+safe_audio_shapes: true
+rawboost:
+  p: 0.2
+  algo: 5

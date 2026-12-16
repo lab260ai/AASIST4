@@ -1,0 +1,5 @@
+# @package _group_
+# Cross-entropy loss configuration
+
+_target_: torch.nn.CrossEntropyLoss
+reduction: mean

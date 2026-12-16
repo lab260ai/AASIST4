@@ -1,0 +1,21 @@
+# Classic SSL-AASIST: XLS-R 300M -> one linear projection -> original two-path backend.
+_target_: models.registry.ModelRegistry.create_model
+config:
+  feature_augmentation: null
+  ssl_encoder:
+    name: w2v2
+    params:
+      model_name_or_path: facebook/wav2vec2-xls-r-300m
+      ssl_out_dim: 1024
+      freeze_ssl_n_layers: 0
+      output_hidden_states: false
+      normalize_waveform: false
+  bridge:
+    name: linear
+    params:
+      input_dim: 1024
+      output_dim: 128
+      dropout: 0.0
+  aasist:
+    name: aasist_classic
+    params: {}

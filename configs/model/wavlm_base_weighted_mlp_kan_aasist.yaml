@@ -1,0 +1,30 @@
+# Configuration for WavLM Weighted SSL encoder with nonlinear bridge and AASIST model
+
+_target_: "models.registry.ModelRegistry.create_model"
+config:
+  ssl_encoder:
+    name: "wavlm_weighted"
+    params:
+      model_name_or_path: "microsoft/wavlm-base-plus"
+      ssl_out_dim: 768
+      freeze_ssl_n_layers: 0
+      normalize_waveform: true
+
+  bridge:
+    name: "nonlinear"
+    params:
+      input_dim: 768
+      output_dim: 128
+      dropout: 0.1
+
+  aasist:
+    name: "kanaasist"
+    params:
+      d_args:
+        nb_samp: 64600
+        filts: [128, [1, 32], [32, 32], [32, 64], [64, 64]]
+        gat_dims: [64, 32]
+        pool_ratios: [0.5, 0.5, 0.5, 0.5]
+        temperatures: [2.0, 2.0, 100.0, 100.0]
+      size: 200
+      layer_type: "KANLinear"

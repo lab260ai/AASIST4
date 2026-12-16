@@ -1,0 +1,36 @@
+# Configuration for Wav2Vec2 Weighted SSL encoder with MLP bridge and AASIST model
+
+_target_: "models.registry.ModelRegistry.create_model"
+config:
+  ssl_encoder:
+    name: "w2v2_weighted"
+    params:
+      model_name_or_path: "facebook/wav2vec2-xls-r-300m"
+      ssl_out_dim: 1024
+      # use_ssl_n_layers: 24
+      freeze_ssl_n_layers: 0
+      normalize_waveform: false
+
+  bridge:
+    name: "mlp"
+    params:
+      input_dim: 1024
+      hidden_dim: 128
+      output_dim: 128
+      dropout: 0.1
+      activation:
+        _target_: torch.nn.SELU
+      n_layers: 1
+
+  aasist:
+    name: "aasist_trainable_fusion"
+    params:
+      d_args:
+        nb_samp: 64400
+        filts: [128, [1, 32], [32, 32], [32, 64], [64, 64]]
+        gat_dims: [64, 32]
+        pool_ratios: [0.5, 0.5, 0.5, 0.5]
+        temperatures: [2.0, 2.0, 100.0, 100.0]
+      size: 200
+      # n_frames: 200 # how much frames we get from SSL
+      layer_type: "Linear"

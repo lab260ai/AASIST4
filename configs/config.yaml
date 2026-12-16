@@ -1,0 +1,27 @@
+# @package _global_
+
+defaults:
+    - _self_
+    - paths: def_paths
+    # - model: whisper_large_v3_2mlp_mlp_plus_aasist
+    - model: w2v2x300m_2mlp_mlp_aasist
+    # - model: w2v2x300_2mlp_mlp_plus_aasist
+    # - model: w2v2x300m_2mlp_conformer
+    - loss: crossentropy
+    - data: data
+    - train: train
+    - val: validation
+    - augmentations: augmentations
+    - evaluation: evaluation
+#    - evaluation: eval
+
+test_single_batch: False
+single_batch_steps: 1000
+model_path: /data/home/maslov/maslov/AASIST3.1/outputs/w2v2_omni_3b_weighted/run_2026-07-14_15-24-52/checkpoints/step_120000.pt
+checkpoint_dir: ./checkpoints
+
+hydra:
+  run:
+    dir: outputs/${oc.env:WANDB_RUN_NAME,run_${now:%Y-%m-%d_%H-%M-%S}}/run_${now:%Y-%m-%d_%H-%M-%S}
+save_path: checkpoints
+continue_from_checkpoint:

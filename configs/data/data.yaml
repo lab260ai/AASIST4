@@ -1,0 +1,436 @@
+# @package _group_
+# This is a sample data.yaml file that uses the new paths structure
+# Copy and modify this file for your specific environment
+
+train:
+  # Include only the datasets you need for training
+  asvspoof5_train:
+    root_dir: ${paths.datasets.asvspoof.asvspoof5.train.root}
+    meta_path: ${paths.datasets.asvspoof.asvspoof5.train.meta}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/asvspoof5_train.csv
+
+  asvspoof2019_train:
+    root_dir: ${paths.datasets.asvspoof.asvspoof2019.la.train.root}
+    meta_path: ${paths.datasets.asvspoof.asvspoof2019.la.train.meta}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/asvspoof2019_train.csv
+
+  # itw:
+  #   root_dir: ${paths.datasets.speech.base}/release_in_the_wild
+  #   meta_path: ${paths.datasets.speech.base}/release_in_the_wild/meta.csv
+  #   apply_codec: True
+  #   apply_augs: False
+  #   annot: ${paths.metadata_root}/itw.csv
+
+  add2022_train:
+    root_dir: ${paths.datasets.add.add2022.train.root}
+    meta_path: ${paths.datasets.add.add2022.train.meta}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/add2022_train.csv
+
+  latina_voice:
+    root_dir: ${paths.datasets.speech.latina_voice.root}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/latinavoice.csv
+
+  mlaad:
+    root_dir: ${paths.datasets.speech.mlaad.root}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/mlaad.csv
+
+  pyara:
+    root_dir: ${paths.datasets.speech.pyara.root}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/pyara.csv
+
+  m_ailabs:
+    root_dir: ${paths.datasets.speech.m_ailabs.root}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/m_ailabs.csv
+
+  timit:
+    root_dir: ${paths.datasets.speech.timit.root}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/timit.csv
+
+  for_train:
+    root_dir: ${paths.datasets.for.train.root}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/for_train.csv
+
+  cfad_train:
+    root_dir: ${paths.datasets.speech.cfad.train.root}
+    apply_codec: True
+    apply_augs: True
+    annot: ${paths.metadata_root}/cfad_train.csv
+
+  add2023_12_train:
+    root_dir: ${paths.datasets.add.add2023.track12.train.root}
+    meta_path: ${paths.datasets.add.add2023.track12.train.meta}
+    annot: ${paths.metadata_root}/add23_track12_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  codecfake_train:
+    root_dir: ${paths.datasets.speech.codecfake.train.root}
+    annot: ${paths.metadata_root}/CodecFace_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  dfaad_train:
+    root_dir: ${paths.datasets.speech.dfaad.root}
+    annot: ${paths.metadata_root}/DFAAD_train.csv
+    apply_codec: True
+    apply_augs: True
+    name: train
+
+  add2022_adopt_1:
+    root_dir: ${paths.datasets.add.adoption.track1.root}
+    meta_path: ${paths.datasets.add.adoption.track1.meta}
+    annot: ${paths.metadata_root}/add22adoption_track1.csv
+    apply_codec: True
+    apply_augs: True
+    name: 1
+
+  add2022_adopt_3:
+    root_dir: ${paths.datasets.add.adoption.track3.root}
+    meta_path: ${paths.datasets.add.adoption.track3.meta}
+    annot: ${paths.metadata_root}/add22adoption_track3.csv
+    apply_codec: True
+    apply_augs: True
+    name: 3
+
+  librivoc_train:
+    root_dir: ${paths.datasets.speech.librivoc.train.root}
+    meta_path: ${paths.datasets.speech.librivoc.train.meta}
+    annot: ${paths.metadata_root}/librivoc_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  odss_train:
+    root_dir: ${paths.datasets.odss.root}
+    annot: ${paths.metadata_root}/odss.csv
+    apply_codec: True
+    apply_augs: True
+
+  cvoicefake_train:
+    root_dir: ${paths.datasets.cvoicefake.root}
+    annot: ${paths.metadata_root}/cvoicefake.csv
+    apply_codec: True
+    apply_augs: True
+
+  nda_train:
+    root_dir: ${paths.datasets.nda.root}
+    annot: ${paths.metadata_root}/nda_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  fmcc_train:
+    root_dir: ${paths.datasets.fmcc.root}
+    meta_path: ${paths.datasets.fmcc.meta}
+    annot: ${paths.metadata_root}/fmcc_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  emofake_train:
+    root_dir: ${paths.datasets.emofake.train.root}
+    meta_path: ${paths.datasets.emofake.train.meta}
+    annot: ${paths.metadata_root}/emofake_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  emospoof_train:
+    root_dir: ${paths.datasets.emospoof.root}
+    annot: ${paths.metadata_root}/emospoof_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  tonespeak_train:
+    root_dir: ${paths.datasets.tonespeak.train.root}
+    annot: ${paths.metadata_root}/tonespeak_all.csv
+    apply_codec: True
+    apply_augs: True
+
+  arabicvoice_train:
+    root_dir: ${paths.datasets.arabicvoice.root}
+    annot: ${paths.metadata_root}/arabicvoice_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  cdadd_train:
+    root_dir: ${paths.datasets.speech.cdadd.train.root}
+    annot: ${paths.metadata_root}/cdadd_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  decro_train:
+    root_dir: ${paths.datasets.decro.root}
+    annot: ${paths.metadata_root}/decro_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  deepvoice_train:
+    root_dir: ${paths.datasets.speech.deepvoice.root}
+    annot: ${paths.metadata_root}/deepvoice_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  deepfake_eval_2024_train:
+    root_dir: ${paths.datasets.deepfake_eval_2024.root}
+    meta_path: ${paths.datasets.deepfake_eval_2024.meta}
+    annot: ${paths.metadata_root}/deepfake_eval_2024_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  ddsd_train:
+    root_dir: ${paths.datasets.ddsd.root}
+    annot: ${paths.metadata_root}/ddsd_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  bluebomber_train:
+    root_dir: ${paths.datasets.bluebomber.root}
+    annot: ${paths.metadata_root}/bluebomber_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  sh1man_elevenlabs_train:
+    root_dir: ${paths.datasets.sh1man_elevenlabs_train.root}
+    annot: ${paths.metadata_root}/sh1man_elevenlabs_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  wpythonw_elevenlabs-0_9_train1:
+    root_dir: ${paths.datasets.wpythonw_elevenlabs-0_9_train1.root}
+    meta_path: ${paths.datasets.wpythonw_elevenlabs-0_9_train1.meta}
+    annot: ${paths.metadata_root}/wpythonw_elevenlabs-0.9_train1.csv
+    apply_codec: True
+    apply_augs: True
+
+  wpythonw_elevenlabs-0_9_train2:
+    root_dir: ${paths.datasets.wpythonw_elevenlabs-0_9_train2.root}
+    meta_path: ${paths.datasets.wpythonw_elevenlabs-0_9_train2.meta}
+    annot: ${paths.metadata_root}/wpythonw_elevenlabs-0.9_train2.csv
+    apply_codec: True
+    apply_augs: True
+
+  wpythonw_elevenlabs_cut_audios_train:
+    root_dir: ${paths.datasets.wpythonw_elevenlabs_cut_audios_train.root}
+    annot: ${paths.metadata_root}/wpythonw_elevenlabs_cut_audios_train.csv
+    meta_path: ${paths.datasets.wpythonw_elevenlabs_cut_audios_train.meta}
+    apply_codec: True
+    apply_augs: True
+
+  wpythonw_elevenlabs_multilinugal_v2_technoical_speech_train:
+    root_dir: ${paths.datasets.wpythonw_elevenlabs_multilinugal_v2_technoical_speech_train.root}
+    annot: ${paths.metadata_root}/wpythonw_elevenlabs_multilinugal_v2_technoical_speech_train.csv
+    meta_path: ${paths.datasets.wpythonw_elevenlabs_multilinugal_v2_technoical_speech_train.meta}
+    apply_codec: True
+    apply_augs: True
+
+  sidneygercom_elevenlabsgrave002_train:
+    root_dir: ${paths.datasets.sidneygercom_elevenlabsgrave002_train.root}
+    annot: ${paths.metadata_root}/sidneygercom_elevenlabsgrave002_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  skypro1111_elevenlabs_dataset_train:
+    root_dir: ${paths.datasets.skypro1111_elevenlabs_dataset_train.root}
+    annot: ${paths.metadata_root}/skypro1111_elevenlabs_dataset_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  velocity_engg_eleven_train:
+    root_dir: ${paths.datasets.velocity_engg_eleven_train.root}
+    annot: ${paths.metadata_root}/velocity_engg_eleven_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  j-spaw_train:
+    root_dir: ${paths.datasets.j-spaw_train.root}
+    annot: ${paths.metadata_root}/j-spaw_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  speech2latex_train:
+    root_dir: ${paths.datasets.speech2latex_train.root}
+    annot: ${paths.metadata_root}/speech2latex_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  voxceleb2_train:
+    root_dir: ${paths.datasets.voxceleb2_train.root}
+    annot: ${paths.metadata_root}/voxceleb2_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  voxcelebspoof_train:
+    root_dir: ${paths.datasets.voxcelebspoof_train.root}
+    annot: ${paths.metadata_root}/voxcelebspoof_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  wavfake_train:
+    root_dir: ${paths.datasets.wavfake_train.root}
+    annot: ${paths.metadata_root}/wavfake_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  xmad_train:
+    root_dir: ${paths.datasets.xmad_train.root}
+    annot: ${paths.metadata_root}/xmad_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  diffssd_train:
+    root_dir: ${paths.datasets.diffssd_train.root}
+    annot: ${paths.metadata_root}/diffssd_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  spmis_train:
+    root_dir: ${paths.datasets.spmis_train.root}
+    annot: ${paths.metadata_root}/spmis_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  masri_synthetic_train:
+    root_dir: ${paths.datasets.masri_synthetic_train.root}
+    annot: ${paths.metadata_root}/masri_synthetic_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  samromur_synthetic_train:
+    root_dir: ${paths.datasets.samromur_synthetic_train.root}
+    annot: ${paths.metadata_root}/samromur_synthetic_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  gemini-flash-2-0-speech_train:
+    root_dir: ${paths.datasets.gemini-flash-2-0-speech_train.root}
+    annot: ${paths.metadata_root}/gemini-flash-2-0-speech_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  speechfake_train:
+    root_dir: ${paths.datasets.speechfake_train.root}
+    annot: ${paths.metadata_root}/speechfake_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  spoofceleb_train:
+    root_dir: ${paths.datasets.spoofceleb_train.root}
+    annot: ${paths.metadata_root}/spoofceleb_train.csv
+    apply_codec: True
+    apply_augs: True
+
+  shiftyspeech_train:
+    root_dir: ${paths.datasets.shiftyspeech_train.root}
+    annot: ${paths.metadata_root}/shiftyspeech_train.csv
+    apply_codec: True
+    apply_augs: True
+
+dev:
+  # Include only the datasets you need for validation
+  cdadd_dev:
+    root_dir: ${paths.datasets.speech.cdadd.dev.root}
+    annot: ${paths.metadata_root}/cdadd_dev.csv
+    apply_codec: False
+    apply_augs: False
+
+  asvspoof5_dev:
+    root_dir: ${paths.datasets.asvspoof.asvspoof5.dev.root}
+    meta_path: ${paths.datasets.asvspoof.asvspoof5.dev.meta}
+    apply_codec: False
+    apply_augs: False
+    annot: ${paths.metadata_root_dev}/asvspoof5_dev.csv
+
+  asvspoof2021_df:
+    root_dir: ${paths.datasets.asvspoof.asvspoof2021.df.root}
+    meta_path: ${paths.datasets.asvspoof.asvspoof2021.df.meta}
+    apply_codec: False
+    apply_augs: False
+    annot: ${paths.metadata_root_dev}/asvspoof2021DF.csv
+
+  asvspoof2021_la:
+    root_dir: ${paths.datasets.asvspoof.asvspoof2021.la.root}
+    meta_path: ${paths.datasets.asvspoof.asvspoof2021.la.meta}
+    apply_codec: False
+    apply_augs: False
+    annot: ${paths.metadata_root_dev}/asvspoof2021LA.csv
+
+  asvspoof2019_dev:
+    root_dir: ${paths.datasets.asvspoof.asvspoof2019.la.dev.root}
+    meta_path: ${paths.datasets.asvspoof.asvspoof2019.la.dev.meta}
+    apply_codec: False
+    apply_augs: False
+    annot: ${paths.metadata_root_dev}/asvspoof2019_dev.csv
+
+  add2022_dev:
+    root_dir: ${paths.datasets.add.add2022.dev.root}
+    meta_path: ${paths.datasets.add.add2022.dev.meta}
+    apply_codec: False
+    apply_augs: False
+    annot: ${paths.metadata_root_dev}/add2022_dev.csv
+
+  add2023_12_dev:
+    root_dir: ${paths.datasets.add.add2023.track12.dev.root}
+    meta_path: ${paths.datasets.add.add2023.track12.dev.meta}
+    annot: ${paths.metadata_root_dev}/add23_track12_dev.csv
+    apply_codec: False
+    apply_augs: False
+
+  emofake_dev:
+    root_dir: ${paths.datasets.emofake.dev.root}
+    meta_path: ${paths.datasets.emofake.dev.meta}
+    annot: ${paths.metadata_root_dev}/emofake_dev.csv
+    apply_codec: False
+    apply_augs: False
+
+  librivoc_dev:
+    root_dir: ${paths.datasets.speech.librivoc.dev.root}
+    meta_path: ${paths.datasets.speech.librivoc.dev.meta}
+    annot: ${paths.metadata_root_dev}/LibriVoc.csv
+    apply_codec: False
+    apply_augs: False
+
+dev_config:
+  val_csv_dir: ${oc.env:VAL_CSV_DIR,null}
+  csv_audio_root: ${oc.env:CSV_AUDIO_ROOT,null}
+  use_orig_audio_prob: 1.0
+  codec_prob: 0.0
+  max_audio_length: 64600
+  subset: dev
+  aug_cfg: null
+  create_annots: True
+
+train_config:
+  use_orig_audio_prob: 0.7
+  codec_prob: 0.6
+  aug_cfg: null
+  create_annots: False
+  train_source: arrow
+  max_audio_length: 64600
+  subset: train
+  # When set, training ignores data.train and local/metadata arrow files.
+  # CSV must have columns: audio_path, label
+  csv_audio_root: ${oc.env:CSV_AUDIO_ROOT,null}
+  train_single_csv: ${oc.env:TRAIN_SINGLE_CSV,null}
+  train_single_apply_codec: true
+  train_single_apply_augs: true
+  # Optional experiment-wide overrides; null preserves each dataset entry.
+  force_apply_codec: null
+  force_apply_augs: null
+  # Percent of each training dataset to use before fusion (1-100). 100 = full data.
+  train_data_percent: 100
+  train_data_subset_seed: 42

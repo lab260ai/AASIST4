@@ -1,0 +1,29 @@
+# Configuration for XLSR 300M SSL model with AASIST model
+
+_target_: "models.registry.ModelRegistry.create_model"
+config:
+  ssl_encoder:
+    name: "w2v2"
+    params:
+      model_name_or_path: "facebook/wav2vec2-xls-r-300m"
+      ssl_out_dim: 1024
+      # use_ssl_n_layers: 24
+      freeze_ssl_n_layers: 0
+      output_hidden_states: false
+      normalize_waveform: false
+
+  bridge:
+    name: "mlp"
+    params:
+      input_dim: 1024
+      hidden_dim: 128
+      output_dim: 128
+      dropout: 0.1
+      activation:
+        _target_: torch.nn.SELU
+      n_layers: 1
+
+  aasist:
+    name: "ecapa"
+    params:
+      C: 128

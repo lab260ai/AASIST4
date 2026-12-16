@@ -1,0 +1,9 @@
+metadata/
+600m/
+1b/
+3b/
+manifest.json
+experiments.json
+status.json
+.lock
+*.log
