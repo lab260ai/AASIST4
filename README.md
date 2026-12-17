@@ -342,6 +342,8 @@ The original code and materials in this repository are released under
 and [`libs/`](libs) keeps its original license. The model weights are covered by the license on their
 [Hugging Face page](https://huggingface.co/lab260/AASIST4).
 
+Copyright © 2026 BitmanagerAI and lab260.
+
 ## 🙏 Acknowledgements
 
 AASIST4 builds on [AASIST](https://github.com/clovaai/aasist) and
