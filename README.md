@@ -10,6 +10,7 @@
   <a href="https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena"><img src="https://img.shields.io/badge/%F0%9F%8F%86%20Speech%20Anti--Spoofing-Arena-ff5a36" alt="Speech Anti-Spoofing Arena"></a>
   <a href="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge-link?eval=53466"><img src="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge.svg?eval=53466&live=1" alt="Papers with Code: SOTA on ASVspoof 2019 LA"></a>
   <a href="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge-link?eval=53467"><img src="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge.svg?eval=53467&live=1" alt="Papers with Code: SOTA on ASVspoof 5"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge-link?eval=53468"><img src="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge.svg?eval=53468&live=1" alt="Papers with Code: SOTA on ASVspoof 2021 DF"></a>
   <br>
   <img src="https://img.shields.io/badge/python-3.10-3776ab?logo=python&logoColor=white" alt="Python 3.10">
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c?logo=pytorch&logoColor=white" alt="PyTorch">
