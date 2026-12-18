@@ -8,6 +8,8 @@
   <a href="https://huggingface.co/collections/bitmanagerai-speech-lab/aasist4"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Collection-AASIST4-ffcc4d" alt="Collection"></a>
   <a href="https://bitmanagerai-speech-lab.github.io/aasist4_release/"><img src="https://img.shields.io/badge/Project-page-1240e0" alt="Project page"></a>
   <a href="https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena"><img src="https://img.shields.io/badge/%F0%9F%8F%86%20Speech%20Anti--Spoofing-Arena-ff5a36" alt="Speech Anti-Spoofing Arena"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge-link?eval=53466"><img src="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge.svg?eval=53466&live=1" alt="Papers with Code: SOTA on ASVspoof 2019 LA"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge-link?eval=53467"><img src="https://paperswithcode.co/api/v1/papers/2612.23279/leaderboard-badge.svg?eval=53467&live=1" alt="Papers with Code: SOTA on ASVspoof 5"></a>
   <br>
   <img src="https://img.shields.io/badge/python-3.10-3776ab?logo=python&logoColor=white" alt="Python 3.10">
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c?logo=pytorch&logoColor=white" alt="PyTorch">
